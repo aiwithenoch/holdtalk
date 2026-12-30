@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>HoldTalk</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+:root{--bg:#f6f4ef;--card:#fffefb;--ink:#1d1b18;--soft:#6f6a61;--line:#e4dfd5;--accent:#0f6b57;--tint:#dfeee8;--warn:#fbeed4;--serif:"New York",ui-serif,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.5 -apple-system,system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:flex;-webkit-user-select:none;cursor:default;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;border-radius:8px;padding:6px 10px}
+button:hover{background:#0000000d}
+button:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+nav{width:204px;padding:10px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:none}
+.logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:650;letter-spacing:-.02em;padding:4px 10px 18px}
+.logo i{display:flex;align-items:center;gap:2px;height:18px}
+.logo i b{width:3px;border-radius:2px;background:var(--accent)}
+nav button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;color:var(--soft);font-weight:500}
+nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button[aria-current=page]{background:#0000000f;color:var(--ink)}
+nav hr{border:0;margin-top:auto}
+nav p{padding:10px 10px 0;font-size:12px;color:var(--soft)}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-width:1px 0 0 1px;border-radius:14px 0 0 0;overflow-y:auto;padding:34px 40px 48px}
+main>*{max-width:860px}
+h1{font:500 30px/1.2 var(--serif);letter-spacing:-.015em}
+.lead{color:var(--soft);margin-top:6px}
+kbd{font:600 12px/1 -apple-system,system-ui;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 7px;color:var(--ink);white-space:nowrap}
+.setup{background:var(--warn);border-radius:12px;padding:16px 18px;margin-top:22px}
+.setup div{display:flex;align-items:center;gap:16px;margin-top:10px}
+.setup span{flex:1}
+.main{background:var(--ink);color:#fff;font-weight:550;padding:7px 14px;white-space:nowrap}
+.main:hover{background:#3a3631}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--soft)}
+.tile b{display:block;font:500 28px/1.25 var(--serif);color:var(--ink)}
+.tile small{display:block;font-size:12px;margin-top:4px;min-height:18px}
+.up{color:var(--accent);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;min-width:0}
+.two .panel{margin-top:0}
+.panel h3{font-size:14px;font-weight:600}
+.panel>small{color:var(--soft);font-size:12px}
+.bars{display:flex;gap:8px;height:132px;margin-top:14px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--soft)}
+.bars i{width:min(26px,70%);background:var(--accent);border-radius:4px 4px 0 0}
+.bars span{border-top:1px solid var(--line);width:calc(100% + 8px);text-align:center;padding-top:5px}
+.bars div:hover i,.heat i:hover{filter:brightness(1.25)}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;margin-top:14px;width:max-content}
+.heat i{width:15px;height:15px;border-radius:3px;background:#ece8df}
+.key{color:inherit}
+.scale{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--soft);margin-top:10px}
+.scale i{width:11px;height:11px;border-radius:2px}
+.rank{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;gap:8px 12px;align-items:center;margin-top:12px;font-size:13px}
+.rank i{height:8px;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
+.rank span:nth-child(3n){color:var(--soft);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{background:var(--tint);border-radius:99px;padding:3px 11px;font-size:13px}
+.none{color:var(--soft);font-size:13px;margin-top:12px}
+#tip{position:fixed;background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;pointer-events:none;z-index:9;white-space:nowrap}
+h2{font-size:13px;font-weight:600;color:var(--soft);margin:26px 0 6px}
+.row{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.row time{width:66px;flex:none;color:var(--soft);font-size:13px;line-height:21px;font-variant-numeric:tabular-nums}
+.row p{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap;-webkit-user-select:text;cursor:text}
+.row p b{font-weight:600}
+.row p em{font-style:normal;color:var(--soft)}
+.row span{display:flex;opacity:0;margin:-3px -10px -3px 0}
+.row:hover span,.row:focus-within span{opacity:1}
+.row button{font-size:13px;color:var(--soft);padding:3px 9px}
+.empty{text-align:center;padding:48px 0;color:var(--soft)}
+.empty strong{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.set{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.set div{flex:1}.set small{display:block;color:var(--soft);font-size:13px}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+select{appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6a61' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px;min-width:170px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+form{display:flex;gap:8px;margin:22px 0 12px;align-items:flex-start}
+form input,form textarea{flex:1;min-width:0}
+textarea{resize:none;line-height:1.6;-webkit-user-select:text}
+form textarea{height:39px;flex:2}
+#pad{width:100%;height:calc(100vh - 190px);margin-top:20px;padding:18px 20px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.bar button{border:1px solid var(--line)}
+.bar .main{border-color:var(--ink)}
+.bar .end{margin-left:auto}
+#tin{width:100%;height:190px;margin-top:20px}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.styles button{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left}
+.styles button small{display:block;color:var(--soft);font-size:13px}
+.styles button[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+.ok{color:var(--accent);font-weight:550}
+[hidden]{display:none!important}
+</style></head><body>
+<nav>
+  <div class="logo"><i><b style="height:7px"></b><b style="height:16px"></b><b style="height:11px"></b><b style="height:5px"></b></i>HoldTalk</div>
+  <button data-page="home" aria-current="page"><svg viewBox="0 0 16 16"><path d="M2 7l6-5 6 5v7H10V9.500H6V14H2z"/></svg>Home</button>
+  <button data-page="insights"><svg viewBox="0 0 16 16"><path d="M3 14V9M8 14V2M13 14V6"/></svg>Insights</button>
+  <button data-page="dictionary"><svg viewBox="0 0 16 16"><path d="M3 2.500h8.500a1.500 1.500 0 011.500 1.500v9.500H4.500A1.500 1.500 0 013 12zM3 12a1.500 1.500 0 011.500-1.500H13"/></svg>Dictionary</button>
+  <button data-page="snippets"><svg viewBox="0 0 16 16"><path d="M9 1.500L3.500 9H8l-1 5.500L12.500 7H8z"/></svg>Snippets</button>
+  <button data-page="style"><svg viewBox="0 0 16 16"><path d="M2 13L6 3l4 10M3.500 9.500h5M12.500 7v6M10.500 7h4"/></svg>Style</button>
+  <button data-page="transforms"><svg viewBox="0 0 16 16"><path d="M2 5h11l-3-3M14 11H3l3 3"/></svg>Transforms</button>
+  <button data-page="scratchpad"><svg viewBox="0 0 16 16"><path d="M10.500 2.500l3 3L6 13l-3.500.5L3 10z"/></svg>Scratchpad</button>
+  <hr>
+  <button data-page="settings"><svg viewBox="0 0 16 16"><path d="M2 5h7M13 5h1M2 11h1M7 11h7"/><circle cx="11" cy="5" r="2"/><circle cx="5" cy="11" r="2"/></svg>Settings</button>
+  <p>Speech stays on this Mac. Powered by TinyASR.</p>
+</nav>
+
+<main id="home">
+  <h1>Speak, don’t type</h1>
+  <p class="lead">In any app, tap <kbd class="key"></kbd>, talk, then tap it again. Or hold it while you talk.</p>
+  <section class="setup" id="setup" hidden></section>
+  <div class="tiles" id="tiles"></div>
+  <div class="panel"><h3>Last 7 days</h3><small id="weekNote"></small><div class="bars" id="week"></div></div>
+  <div id="list"></div>
+</main>
+
+<main id="insights" hidden>
+  <h1>Insights</h1>
+  <p class="lead">How you use your voice.</p>
+  <div class="tiles" id="totals"></div>
+  <div class="panel"><h3>Activity</h3><small>Words per day, last 26 weeks</small><div class="heat" id="heat"></div><div class="scale" id="scale"></div></div>
+  <div class="two">
+    <div class="panel"><h3>Where you talk</h3><small>Words by app</small><div id="apps"></div></div>
+    <div class="panel"><h3>Your best days</h3><small>Your personal leaderboard, in words</small><div id="best"></div></div>
+  </div>
+  <div class="panel"><h3>Your voice</h3><small>Words you say most, from your history</small><div id="voice"></div></div>
+</main>
+
+<main id="dictionary" hidden>
+  <h1>Dictionary</h1>
+  <p class="lead">Names and words HoldTalk should always spell your way.</p>
+  <form id="dForm"><input id="dTo" placeholder="Correct spelling" aria-label="Correct spelling" required><input id="dFrom" placeholder="Often heard as (optional)" aria-label="Often heard as"><button class="main">Add</button></form>
+  <div id="dList"></div>
+</main>
+
+<main id="snippets" hidden>
+  <h1>Snippets</h1>
+  <p class="lead">Say a short phrase and HoldTalk types the full text.</p>
+  <form id="sForm"><input id="sFrom" placeholder="When I say" aria-label="When I say" required><textarea id="sTo" placeholder="Type this" aria-label="Type this" required></textarea><button class="main">Add</button></form>
+  <div id="sList"></div>
+</main>
+
+<main id="style" hidden>
+  <h1>Style</h1>
+  <p class="lead">Choose how your words look in each kind of app.</p>
+  <div id="styles"></div>
+</main>
+
+<main id="transforms" hidden>
+  <h1>Transforms</h1>
+  <p class="lead">Speak or paste text, then change its shape.</p>
+  <textarea id="tin" aria-label="Text to transform" placeholder="Click here, tap the shortcut and talk, or paste text."></textarea>
+  <div class="bar" id="tButtons"></div>
+  <div class="bar"><button id="tLast">Use last dictation</button><button id="tUndo" disabled>Undo</button><button class="main end" id="tCopy">Copy</button></div>
+</main>
+
+<main id="scratchpad" hidden>
+  <h1>Scratchpad</h1>
+  <p class="lead">Think out loud. Tap <kbd class="key"></kbd> and talk. It saves by itself.</p>
+  <textarea id="pad" aria-label="Scratchpad" placeholder="Start talking or typing…"></textarea>
+  <div class="bar"><span class="none" id="padCount" style="margin:0"></span><button class="main end" id="padCopy">Copy</button></div>
+</main>
+
+<main id="settings" hidden>
+  <h1>Settings</h1>
+  <h2>Dictation</h2>
+  <label class="set"><div>Shortcut<small id="keyNote"></small></div>
+    <select id="shortcut"><option value="right-option">Right Option ⌥</option><option value="right-command">Right Command ⌘</option><option value="fn">Fn / Globe</option></select></label>
+  <label class="set"><div>Language<small>The language you speak.</small></div>
+    <select id="language"><option value="en">English</option><option value="es">Spanish</option><option value="it">Italian</option><option value="pt">Portuguese</option></select></label>
+  <label class="set"><div>Remove “um” and “uh”<small>English only.</small></div><input type="checkbox" id="fillers"></label>
+  <h2>Permissions</h2>
+  <div class="set"><div>Microphone<small>To hear you while you hold the key.</small></div><span id="microphone"></span></div>
+  <div class="set"><div>Accessibility<small>To notice the key and type in other apps.</small></div><span id="accessibility"></span></div>
+  <h2>History</h2>
+  <div class="set"><div>Clear history<small>Your last 1,000 dictations are kept on this Mac only. Your totals stay.</small></div><button id="clear">Clear…</button></div>
+</main>
+<div id="tip" hidden></div>
+<script>
+const $=id=>document.getElementById(id)
+const send=(action,more)=>window.webkit?.messageHandlers?.app?.postMessage(JSON.stringify({action,...more}))
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const button=(text,act,cls)=>{const b=el('button',text,cls);b.type='button';b.onclick=()=>act(b);return b}
+const flash=(b,t)=>{const old=b.dataset.t??=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=old,1200)}
+const keys={'right-option':'Right Option ⌥','right-command':'Right Command ⌘',fn:'Fn / Globe'}
+const n=x=>Math.round(x).toLocaleString()
+const plural=(x,w)=>`${n(x)} ${w}${x===1?'':'s'}`
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
+const back=(i,from=new Date)=>new Date(from.getFullYear(),from.getMonth(),from.getDate()-i,12)
+const short=d=>d.toLocaleDateString(undefined,{month:'short',day:'numeric'})
+const dayName=d=>{const k=dayKey(d);return k===dayKey(new Date)?'Today':k===dayKey(back(1))?'Yesterday':d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+const access=name=>button('Allow',()=>send(name),'main')
+const none=t=>el('p',t,'none')
+const tip=(e,text)=>{e.onmousemove=m=>{const t=$('tip');t.textContent=text;t.hidden=false;t.style.left=Math.min(m.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=m.clientY-34+'px'};e.onmouseleave=()=>$('tip').hidden=true}
+let S
+
+function stats(days){
+  const of=d=>days[dayKey(d)]||{words:0,seconds:0,count:0,fixes:0}
+  const sum=list=>list.reduce((a,d)=>({words:a.words+d.words,seconds:a.seconds+d.seconds,count:a.count+d.count,fixes:a.fixes+d.fixes}),{words:0,seconds:0,count:0,fixes:0})
+  const now=new Date,today=now.getDate(),y=now.getFullYear(),m=now.getMonth()
+  const month=(yy,mm,upto)=>sum(Array.from({length:upto},(_,i)=>of(new Date(yy,mm,i+1,12))))
+  const lastLen=new Date(y,m,0).getDate()
+  let streak=0;for(let i=of(now).count?0:1;of(back(i)).count;i++)streak++
+  let best=0,run=0,prev
+  for(const k of Object.keys(days).sort()){const d=new Date(k+'T12:00');run=prev&&Math.round((d-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=d}
+  return{of,all:sum(Object.values(days)),month:month(y,m,today),last:month(y,m-1,Math.min(today,lastLen)),streak,best}
+}
+// this month so far against the same days last month
+function change(now,was){
+  const e=el('small');if(!was){e.textContent=now?'First month':'';return e}
+  const p=Math.round((now-was)/was*100)
+  if(p>0){e.append(el('span',`↑ ${p}%`,'up'),' vs last month')}else e.textContent=p?`↓ ${-p}% vs last month`:'Same as last month'
+  return e
+}
+const tile=(value,label,note)=>{const t=el('div',null,'tile');t.append(el('b',value),label,typeof note==='string'?el('small',note):note);return t}
+const wpm=d=>d.seconds?d.words/d.seconds*60:0
+const shades=['#ece8df','#b9dacd','#79b8a3','#3a917a','#0f6b57']
+
+function rank(rows){
+  if(!rows.length)return none('Nothing yet.')
+  const g=el('div',null,'rank'),max=rows[0][1]
+  for(const[name,v]of rows){const b=el('i');b.style.width=v/max*100+'%';g.append(el('span',name),b,el('span',n(v)))}
+  return g
+}
+
+function update(s){
+  S=s
+  document.querySelectorAll('kbd.key').forEach(k=>k.textContent=keys[s.shortcut])
+  $('shortcut').value=s.shortcut;$('language').value=s.language;$('fillers').checked=s.fillers
+  $('keyNote').textContent='Tap to start and tap again to finish, or hold it while you talk.'
+  for(const k of ['microphone','accessibility'])$(k).replaceChildren(s[k]?el('span','Allowed','ok'):access(k))
+  const need=[['microphone','Let HoldTalk hear you'],['accessibility','Let HoldTalk type in your other apps']].filter(([k])=>!s[k])
+  $('setup').hidden=!need.length&&!s.problem
+  $('setup').replaceChildren(el('strong',s.problem||'Finish setting up'),...need.map(([k,t])=>{const d=el('div');d.append(el('span',t),access(k));return d}))
+
+  const t=stats(s.days)
+  $('tiles').replaceChildren(
+    tile(n(t.streak),'day streak',t.best?`Best: ${plural(t.best,'day')}`:'Talk today to start one'),
+    tile(n(t.month.words),'words this month',change(t.month.words,t.last.words)),
+    tile(n(wpm(t.all)),'words a minute',t.all.count?'Typing is about 40':''),
+    tile(n(t.month.fixes),'fixes this month',change(t.month.fixes,t.last.fixes)))
+  const week=Array.from({length:7},(_,i)=>back(6-i)),max=Math.max(1,...week.map(d=>t.of(d).words))
+  $('weekNote').textContent=plural(week.reduce((a,d)=>a+t.of(d).words,0),'word')
+  $('week').replaceChildren(...week.map(d=>{const w=t.of(d).words,c=el('div'),b=el('i');b.style.height=w?Math.max(3,w/max*96)+'px':0
+    if(w&&w===max)c.append(n(w));c.append(b,el('span',d.toLocaleDateString(undefined,{weekday:'short'})));tip(c,`${short(d)}: ${plural(w,'word')}`);return c}))
+
+  const saved=Math.max(0,t.all.words/40-t.all.seconds/60)
+  $('totals').replaceChildren(
+    tile(n(t.all.words),'total words',plural(t.all.count,'dictation')),
+    tile(saved>=60?`${(saved/60).toFixed(1)} h`:`${n(saved)} min`,'saved','Compared with typing'),
+    tile(n(t.all.fixes),'total fixes','Fillers and dictionary'),
+    tile(n(t.best),'day best streak',`Now: ${plural(t.streak,'day')}`))
+  const start=back(25*7+new Date().getDay()),top=Math.max(1,...Object.values(s.days).map(d=>d.words)),cells=[]
+  for(let i=0;;i++){const d=back(-i,start);if(dayKey(d)>dayKey(new Date))break
+    const w=t.of(d).words,c=el('i');if(w)c.style.background=shades[Math.max(1,Math.ceil(w/top*4))];tip(c,`${short(d)}: ${plural(w,'word')}`);cells.push(c)}
+  $('heat').replaceChildren(...cells)
+  $('scale').replaceChildren('Less',...shades.map(c=>{const i=el('i');i.style.background=c;return i}),'More')
+  $('apps').replaceChildren(rank(Object.entries(s.apps).sort((a,b)=>b[1]-a[1]).slice(0,6)))
+  $('best').replaceChildren(rank(Object.entries(s.days).sort((a,b)=>b[1].words-a[1].words).slice(0,6).map(([k,d])=>[short(new Date(k+'T12:00')),d.words])))
+  const skip=new Set("the and that this with for you your are was were have has had but not can will just its it's from they them then there what when which who how our out all about would could should been into than some any also very more i'm don't i'll we're that's my me we he she his her on in to of is it as at be by do if or so no up an am us go get let".split(' ')),said={}
+  for(const e of s.history)for(const w of e.text.toLowerCase().match(/[\p{L}'’]{3,}/gu)||[])if(!skip.has(w.replace('’',"'")))said[w]=(said[w]||0)+1
+  const often=Object.entries(said).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,14)
+  const chips=el('div',null,'chips');chips.append(...often.map(([w,c])=>el('span',`${w} ${c}`)))
+  $('voice').replaceChildren(often.length?chips:none('Dictate a bit more to see this.'))
+
+  const list=[];let day
+  for(const e of s.history){
+    const d=new Date(e.id),name=dayName(d);if(name!==day)list.push(el('h2',day=name))
+    const row=el('div',null,'row'),act=el('span')
+    act.append(button('Copy',b=>{send('copy',{id:e.id});flash(b,'Copied')}),button('Delete',()=>send('delete',{id:e.id})))
+    row.append(el('time',d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})),el('p',e.text),act);list.push(row)
+  }
+  if(!s.history.length){const e=el('div',null,'empty');e.append(el('strong','Nothing dictated yet'),'What you say will show up here.');list.push(e)}
+  $('list').replaceChildren(...list);$('clear').disabled=!s.history.length
+
+  pairs('dictionary','dList','No words yet','Add your name, your brand or anything it gets wrong.',p=>[el('b',p.to),p.from?el('em',`  when it hears “${p.from}”`):''])
+  pairs('snippets','sList','No snippets yet','Try “my link” or “my email address”.',p=>[el('b',p.from),el('em','  →  '),p.to])
+
+  const kinds=[['personal','Personal messages','WhatsApp, Messages, Telegram'],['work','Work messages','Slack, Teams, Notion'],['email','Email','Mail, Outlook'],['other','Everything else','Including websites in your browser']]
+  const looks=[['formal','Formal','Hey, are you free? Let’s talk.'],['casual','Casual','Hey, are you free? Let’s talk'],['very-casual','Very casual','hey, are you free? let’s talk']]
+  $('styles').replaceChildren(...kinds.flatMap(([k,name,apps])=>{const h=el('h2',`${name} · ${apps}`),g=el('div',null,'styles')
+    g.append(...looks.map(([v,label,sample])=>{const b=button(label,()=>send('style',{value:`${k}=${v}`}));b.append(el('small',sample));b.setAttribute('aria-pressed',(s.styles[k]||'formal')===v);return b}));return[h,g]}))
+  if(document.activeElement!==$('pad')&&!padTimer){$('pad').value=s.scratchpad;countPad()}
+}
+
+function pairs(kind,id,title,hint,show){
+  const list=S[kind]
+  if(!list.length){const e=el('div',null,'empty');e.append(el('strong',title),hint);$(id).replaceChildren(e);return}
+  $(id).replaceChildren(...list.map((p,i)=>{const r=el('div',null,'row'),t=el('p'),a=el('span');t.append(...show(p));a.append(button('Delete',()=>send(kind,{pairs:list.filter((_,j)=>j!==i)})));r.append(t,a);return r}))
+}
+function adder(form,kind,from,to){$(form).onsubmit=e=>{e.preventDefault()
+  const p={from:$(from).value.trim(),to:$(to).value.trim()};if(!p.to||kind==='snippets'&&!p.from)return
+  const key=x=>(x.from||x.to).toLowerCase()
+  send(kind,{pairs:[p,...S[kind].filter(x=>key(x)!==key(p))]});$(form).reset();$(form).querySelector('input').focus()}}
+adder('dForm','dictionary','dFrom','dTo');adder('sForm','snippets','sFrom','sTo')
+
+// words spoken while HoldTalk itself is in front
+function insert(text){
+  let e=document.activeElement
+  if(!e||!e.matches('textarea,input:not([type=checkbox])')){e=!$('transforms').hidden?$('tin'):!$('scratchpad').hidden?$('pad'):null;if(!e)return;e.focus();e.setSelectionRange(e.value.length,e.value.length)}
+  const before=e.value.slice(0,e.selectionStart)
+  document.execCommand('insertText',false,(before&&!/\s$/.test(before)?' ':'')+text)
+}
+let padTimer
+const countPad=()=>$('padCount').textContent=plural(($('pad').value.match(/\S+/g)||[]).length,'word')
+const savePad=()=>{if(padTimer){clearTimeout(padTimer);padTimer=0;send('scratchpad',{value:$('pad').value})}}
+$('pad').oninput=()=>{countPad();clearTimeout(padTimer);padTimer=setTimeout(savePad,400)}
+$('pad').onblur=savePad
+const copyText=(b,v)=>{send('copy-text',{value:v});flash(b,'Copied')}
+$('padCopy').onclick=e=>copyText(e.target,$('pad').value)
+
+const parts=t=>(t.includes('\n')?t.split('\n'):t.match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.replace(/^\s*(?:[•\-]|\d+\.)\s+/,'').trim()).filter(Boolean)
+const sentences=t=>t.replace(/(^\s*|[.!?]\s+|\n\s*)(\p{Ll})/gu,(_,a,b)=>a+b.toUpperCase()).replace(/\bi\b/g,'I')
+const transforms={
+  'Clean up':t=>sentences(t.replace(/\b(um+|uh+|erm)\b,?\s*/gi,'').replace(/\b(\w+)( \1\b)+/gi,'$1').replace(/[ \t]+/g,' ').replace(/ +([,.!?])/g,'$1').trim()),
+  'Bullet list':t=>parts(t).map(x=>'• '+x.replace(/\.$/,'')).join('\n'),
+  'Numbered list':t=>parts(t).map((x,i)=>`${i+1}. ${x.replace(/\.$/,'')}`).join('\n'),
+  'One paragraph':t=>parts(t).map(x=>/[.!?,:;]$/.test(x)?x:x+'.').join(' '),
+  'Email':t=>`Hi,\n\n${sentences(t.trim())}\n\nThanks,`,
+  'lowercase':t=>t.toLowerCase(),'UPPERCASE':t=>t.toUpperCase()}
+const undo=[]
+$('tButtons').append(...Object.entries(transforms).map(([name,f])=>button(name,()=>{const v=$('tin').value;if(!v.trim())return $('tin').focus();undo.push(v);$('tin').value=f(v);$('tUndo').disabled=false})))
+$('tUndo').onclick=()=>{$('tin').value=undo.pop()??$('tin').value;$('tUndo').disabled=!undo.length}
+$('tLast').onclick=()=>{if(S.history[0])$('tin').value=S.history[0].text}
+$('tCopy').onclick=e=>copyText(e.target,$('tin').value)
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  savePad();document.querySelector('nav [aria-current]').removeAttribute('aria-current');b.setAttribute('aria-current','page')
+  document.querySelectorAll('main').forEach(p=>p.hidden=p.id!==b.dataset.page)
+  if(b.dataset.page==='scratchpad')$('pad').focus();if(b.dataset.page==='transforms')$('tin').focus()
+})
+for(const k of ['shortcut','language'])$(k).onchange=e=>send(k,{value:e.target.value})
+$('fillers').onchange=e=>send('fillers',{value:e.target.checked?'on':'off'})
+let sure
+$('clear').onclick=e=>{const b=e.target;clearTimeout(sure)
+  if(b.dataset.sure){delete b.dataset.sure;b.textContent='Clear…';send('clear')}
+  else{b.dataset.sure=1;b.textContent='Delete all?';sure=setTimeout(()=>{delete b.dataset.sure;b.textContent='Clear…'},3000)}}
+document.oncontextmenu=e=>e.preventDefault()
+send('ready')
+</script></body></html>

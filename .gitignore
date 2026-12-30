@@ -1,0 +1,4 @@
+/target/
+/vendor/
+/HoldTalk.app/
+.DS_Store

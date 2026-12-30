@@ -2,3 +2,5 @@
 /vendor/
 /HoldTalk.app/
 .DS_Store
+/demo/dist/
+/.vercel/

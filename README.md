@@ -16,6 +16,22 @@ The speech model runs on your own computer, so there is no subscription, no acco
 - **Scratchpad:** a place to talk your ideas out.
 - **Languages:** English, Spanish, Italian and Portuguese. TinyASR has packs for many more (see [AGENTS.md](AGENTS.md)).
 
+## Make it your own
+
+HoldTalk is a project to build on, not a finished product. It was made for one person's way of working, so take it and change whatever you want: the key, the look, the language, the features, even the name. You don't need to know how to code. Tell your AI agent what you want, for example:
+
+> Change the shortcut to Right Option.
+
+> Make the window dark, with blue instead of green.
+
+> Switch it to French. Follow the language steps in AGENTS.md.
+
+> Add a page that shows how many minutes I talked each day.
+
+> When I say "new line", start a new line instead of typing the words.
+
+Ask for one change at a time, try it, then ask for the next.
+
 ## Get it on your computer
 
 | | Status | Start here |

@@ -4,6 +4,8 @@ Talk instead of typing, in any app on your Mac. Tap **Fn**, speak, tap **Fn** ag
 
 The speech model runs on your own computer, so there is no subscription, no account and no internet needed once it is built. It is a personal, open-source take on apps like Wispr Flow, written in Rust and powered by [TinyASR](https://github.com/dkaraush/tinyasr).
 
+▶️ **[Watch the video: Built My Own Wispr Flow with Tiny ASR](https://youtu.be/ra0m_uv_51w)**
+
 ## What it does
 
 - **Dictate anywhere:** tap to start and tap to finish, or hold the key while you talk.

@@ -3,11 +3,11 @@ use crate::store::Pair;
 
 const FILLERS: [&str; 6] = ["um", "uh", "umm", "uhh", "uhm", "erm"];
 
-fn bare(w: &str) -> String {
+pub fn bare(w: &str) -> String {
     w.trim_matches(|c: char| !c.is_alphanumeric()).to_lowercase()
 }
 
-fn capitalize(w: &str) -> String {
+pub fn capitalize(w: &str) -> String {
     let mut c = w.chars();
     c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
 }
@@ -75,6 +75,7 @@ fn restyle(text: &str, style: &str) -> String {
 
 pub struct Rules<'a> {
     pub fillers: bool,
+    pub smart: bool,
     pub style: &'a str,
     pub dictionary: &'a [Pair],
     pub snippets: &'a [Pair],
@@ -86,6 +87,8 @@ pub fn polish(raw: &str, r: &Rules) -> (String, u32) {
         return (s.to.clone(), 0); // only the trigger was said
     }
     let (text, mut fixes) = if r.fillers { drop_fillers(raw) } else { (raw.to_string(), 0) };
+    let (text, n) = if r.smart { crate::smart::clean(&text) } else { (text, 0) };
+    fixes += n;
     let mut text = restyle(&text, r.style);
     for d in r.dictionary {
         let (t, n) = replace(&text, if d.from.is_empty() { &d.to } else { &d.from }, &d.to);
@@ -107,7 +110,7 @@ mod tests {
     }
 
     fn run(raw: &str, style: &str, d: &[Pair], s: &[Pair]) -> (String, u32) {
-        polish(raw, &Rules { fillers: true, style, dictionary: d, snippets: s })
+        polish(raw, &Rules { fillers: true, smart: true, style, dictionary: d, snippets: s })
     }
 
     #[test]
@@ -116,7 +119,7 @@ mod tests {
         assert_eq!(run("Uh hello. Um we can go.", "formal", &[], &[]).0, "Hello. We can go.");
         assert_eq!(run("The umbrella is here.", "formal", &[], &[]), ("The umbrella is here.".into(), 0));
         assert_eq!(run("Um.", "formal", &[], &[]).0, "");
-        assert_eq!(polish("um dois", &Rules { fillers: false, style: "formal", dictionary: &[], snippets: &[] }).0, "um dois");
+        assert_eq!(polish("um dois", &Rules { fillers: false, smart: false, style: "formal", dictionary: &[], snippets: &[] }).0, "um dois");
     }
 
     #[test]
@@ -132,6 +135,13 @@ mod tests {
         let s = [pair("my link", "https://example.com/A")];
         assert_eq!(run("My link.", "formal", &[], &s).0, "https://example.com/A");
         assert_eq!(run("Here is my link, thanks.", "very-casual", &[], &s).0, "here is https://example.com/A, thanks");
+    }
+
+    #[test]
+    fn smart() {
+        assert_eq!(run("Um, the the plan. Scratch that. My link.", "formal", &[], &[pair("my link", "https://example.com")]), ("https://example.com.".into(), 3));
+        assert_eq!(run("Hi Sam, new line, see you.", "casual", &[], &[]).0, "Hi Sam,\nSee you");
+        assert_eq!(polish("the the", &Rules { fillers: true, smart: false, style: "formal", dictionary: &[], snippets: &[] }).0, "the the");
     }
 
     #[test]

@@ -15,6 +15,7 @@ The speech model runs on your own computer, so there is no subscription, no acco
 - **Dictate anywhere:** tap to start and tap to finish, or hold the key while you talk.
 - **Home and Insights:** total words, speaking speed, streak, this month against last month, and the apps you talk in most.
 - **Dictionary:** teach it names and words it gets wrong.
+- **Smart cleanup:** drops repeated words, and understands "scratch that", "new line", "new paragraph" and spoken lists ("number one… number two…", "first… second…", "bullet point…"). English only, with plain rules and no extra AI.
 - **Snippets:** say "my link" and it types your whole link.
 - **Style:** formal, casual or very casual punctuation and capitals, for each kind of app.
 - **Scratchpad:** a place to talk your ideas out.
@@ -32,7 +33,7 @@ HoldTalk is a project to build on, not a finished product. It was made for one p
 
 > Add a page that shows how many minutes I talked each day.
 
-> When I say "new line", start a new line instead of typing the words.
+> When I say "smiley face", type an emoji instead of the words.
 
 Ask for one change at a time, try it, then ask for the next.
 

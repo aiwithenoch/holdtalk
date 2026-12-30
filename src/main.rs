@@ -4,6 +4,7 @@ mod mic;
 mod paste;
 mod pill;
 mod press;
+mod smart;
 mod speech;
 mod store;
 mod text;
@@ -142,6 +143,7 @@ impl App {
             "language": self.store.language,
             "history": self.store.history,
             "fillers": self.store.fillers,
+            "smart": self.store.smart,
             "styles": self.store.styles,
             "dictionary": self.store.dictionary,
             "snippets": self.store.snippets,
@@ -228,6 +230,7 @@ fn finished(raw: String, seconds: f32) {
         let s = &a.store;
         text::polish(&raw, &text::Rules {
             fillers: s.fillers && s.language == "en", // "um" is a real word in Portuguese
+            smart: s.smart && s.language == "en",
             style: s.style_for(&bundle),
             dictionary: &s.dictionary,
             snippets: &s.snippets,
@@ -419,6 +422,10 @@ fn from_page(message: &str) {
                     a.store.fillers = r.value == "on";
                     a.save();
                 }
+                "smart" => {
+                    a.store.smart = r.value == "on";
+                    a.save();
+                }
                 "style" => {
                     if let Some((kind, style)) = r.value.split_once('=') {
                         a.store.styles.insert(kind.into(), style.into());
@@ -449,6 +456,8 @@ fn main() {
             let t = std::time::Instant::now();
             let text = speech::transcribe(&m, "en", &pcm).expect("transcribe");
             println!("{:.1}s audio, {} ms: {text}", pcm.len() as f32 / 16000.0, t.elapsed().as_millis());
+            let rules = text::Rules { fillers: true, smart: true, style: "formal", dictionary: &[], snippets: &[] };
+            println!("  typed as: {:?}", text::polish(&text, &rules).0);
         }
         return;
     }

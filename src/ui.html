@@ -167,6 +167,7 @@ form textarea{height:39px;flex:2}
   <label class="set"><div>Language<small>The language you speak.</small></div>
     <select id="language"><option value="en">English</option><option value="es">Spanish</option><option value="it">Italian</option><option value="pt">Portuguese</option></select></label>
   <label class="set"><div>Remove “um” and “uh”<small>English only.</small></div><input type="checkbox" id="fillers"></label>
+  <label class="set"><div>Smart cleanup<small>Drops repeated words and understands “scratch that”, “new line”, “new paragraph” and spoken lists. English only.</small></div><input type="checkbox" id="smart"></label>
   <h2>Permissions</h2>
   <div class="set"><div>Microphone<small>To hear you while you hold the key.</small></div><span id="microphone"></span></div>
   <div class="set"><div>Accessibility<small>To notice the key and type in other apps.</small></div><span id="accessibility"></span></div>
@@ -224,7 +225,7 @@ function rank(rows){
 function update(s){
   S=s
   document.querySelectorAll('kbd.key').forEach(k=>k.textContent=keys[s.shortcut])
-  $('shortcut').value=s.shortcut;$('language').value=s.language;$('fillers').checked=s.fillers
+  $('shortcut').value=s.shortcut;$('language').value=s.language;$('fillers').checked=s.fillers;$('smart').checked=s.smart
   $('keyNote').textContent='Tap to start and tap again to finish, or hold it while you talk.'
   for(const k of ['microphone','accessibility'])$(k).replaceChildren(s[k]?el('span','Allowed','ok'):access(k))
   const need=[['microphone','Let HoldTalk hear you'],['accessibility','Let HoldTalk type in your other apps']].filter(([k])=>!s[k])
@@ -328,7 +329,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   if(b.dataset.page==='scratchpad')$('pad').focus();if(b.dataset.page==='transforms')$('tin').focus()
 })
 for(const k of ['shortcut','language'])$(k).onchange=e=>send(k,{value:e.target.value})
-$('fillers').onchange=e=>send('fillers',{value:e.target.checked?'on':'off'})
+for(const k of ['fillers','smart'])$(k).onchange=e=>send(k,{value:e.target.checked?'on':'off'})
 let sure
 $('clear').onclick=e=>{const b=e.target;clearTimeout(sure)
   if(b.dataset.sure){delete b.dataset.sure;b.textContent='Clear…';send('clear')}

@@ -41,6 +41,7 @@ pub struct Store {
     pub shortcut: String,
     pub language: String,
     pub fillers: bool,
+    pub smart: bool,
     pub styles: BTreeMap<String, String>, // kind of app -> style
     pub dictionary: Vec<Pair>,
     pub snippets: Vec<Pair>,
@@ -56,6 +57,7 @@ impl Default for Store {
             shortcut: "fn".into(),
             language: "en".into(),
             fillers: true,
+            smart: true,
             styles: BTreeMap::new(),
             dictionary: Vec::new(),
             snippets: Vec::new(),
@@ -160,7 +162,7 @@ mod tests {
     #[test]
     fn totals_survive_and_old_files_load() {
         let mut s: Store = serde_json::from_str(r#"{"shortcut":"fn","language":"en","history":[{"id":1,"text":"hi","seconds":1.0}]}"#).unwrap();
-        assert!(s.fillers && s.shortcut == "fn" && s.history[0].app.is_empty());
+        assert!(s.fillers && s.smart && s.shortcut == "fn" && s.history[0].app.is_empty());
         s.add("one two three", 2.0, "Notes".into(), 1);
         s.add("four", 1.0, "Notes".into(), 0);
         s.history.clear();

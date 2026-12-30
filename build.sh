@@ -37,7 +37,7 @@ cat > "$APP/Contents/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>HoldTalk</string>
 <key>CFBundleIdentifier</key><string>local.holdtalk.app</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.4.2</string>
+<key>CFBundleShortVersionString</key><string>0.5.0</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>CFBundleIconFile</key><string>HoldTalk</string>
 <key>NSMicrophoneUsageDescription</key><string>HoldTalk listens when you use the shortcut and turns your speech into text on this Mac.</string>

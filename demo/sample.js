@@ -29,7 +29,7 @@
     [3, 160, 'Notes', 'The video needs a shorter start. Show the app working in the first five seconds.'],
   ]
   const state = {
-    shortcut: 'fn', language: 'en', fillers: true, accessibility: true, microphone: true, problem: '',
+    shortcut: 'fn', language: 'en', fillers: true, smart: true, accessibility: true, microphone: true, problem: '',
     styles: { personal: 'casual', work: 'casual' },
     dictionary: [{ from: 'tiny a s r', to: 'TinyASR' }, { from: 'hold talk', to: 'HoldTalk' }, { from: '', to: 'GitHub' }],
     snippets: [{ from: 'my link', to: 'https://github.com/aiwithenoch/holdtalk' }, { from: 'my email address', to: 'hello@example.com' }],
@@ -47,6 +47,7 @@
     shortcut: r => { state.shortcut = r.value },
     language: r => { state.language = r.value },
     fillers: r => { state.fillers = r.value === 'on' },
+    smart: r => { state.smart = r.value === 'on' },
     scratchpad: r => { state.scratchpad = r.value },
     dictionary: r => { state.dictionary = r.pairs },
     snippets: r => { state.snippets = r.pairs },

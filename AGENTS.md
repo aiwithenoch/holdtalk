@@ -50,6 +50,7 @@ Then ask the user to click into a text box, tap Fn, say a sentence and tap Fn ag
 | `src/press.rs` | Hold to talk, or tap to start and tap to finish | no |
 | `src/speech.rs` | TinyASR: 16 kHz mono samples in, text out | no |
 | `src/text.rs` | Filler words, style, dictionary, snippets | no |
+| `src/smart.rs` | Repeated words, "scratch that", new lines and spoken lists | no |
 | `src/store.rs` | Settings, totals and history in one JSON file | the path, the date call and file permissions |
 | `src/ui.html` | All pages, in one file with no internet access | the `send` line and a few labels |
 | `src/mic.rs` | Recording with AudioQueue | yes |
@@ -64,7 +65,7 @@ The flow is: key → `press.rs` → `record_loop` → `speech_loop` → `finishe
 
 People are meant to make this project their own. When they ask for a change, make it, even if it moves away from how HoldTalk works today. The `demo/` folder builds the website: a landing page, and an online demo made from `src/ui.html` with made-up data. Run `node demo/build.mjs` after changing the page to check that it still builds.
 
-- **Another language:** choose a pack from [TinyASR's models](https://github.com/dkaraush/tinyasr/tree/main/models), delete `vendor/`, and run `PACK=<name without .tzf.gz> ./build.sh`. Update `LANGUAGES` and the default `language` in the Rust code, and the language list in `ui.html`. Filler words are only removed in English.
+- **Another language:** choose a pack from [TinyASR's models](https://github.com/dkaraush/tinyasr/tree/main/models), delete `vendor/`, and run `PACK=<name without .tzf.gz> ./build.sh`. Update `LANGUAGES` and the default `language` in the Rust code, and the language list in `ui.html`. Filler words and smart cleanup only work in English.
 - **Another key:** add it to `SHORTCUTS` in `main.rs` and to the list in `ui.html`.
 - Keep it offline. Do not add network requests, analytics or accounts unless the user asks.
 - Users have real data in `holdtalk.json`. New fields need a default so older files still load.

@@ -4,7 +4,7 @@ There is no Windows or Linux version yet. This is a plan, written from the Mac c
 
 ## What you can keep
 
-`press.rs`, `text.rs` and `speech.rs` have no Mac code in them. TinyASR is plain Rust and has fast paths for x86_64 and ARM. `store.rs` and `ui.html` need small changes. Their tests should still pass.
+`press.rs`, `text.rs`, `smart.rs` and `speech.rs` have no Mac code in them. TinyASR is plain Rust and has fast paths for x86_64 and ARM. `store.rs` and `ui.html` need small changes. Their tests should still pass.
 
 ## What to write for Windows
 

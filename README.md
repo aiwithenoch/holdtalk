@@ -6,6 +6,8 @@ The speech model runs on your own computer, so there is no subscription, no acco
 
 🖱️ **[Try the live demo](https://holdtalk.vercel.app/demo)** · [Website](https://holdtalk.vercel.app)
 
+[![Watch the video: Built My Own Wispr Flow with Tiny ASR](https://i.ytimg.com/vi/ra0m_uv_51w/maxresdefault.jpg)](https://youtu.be/ra0m_uv_51w)
+
 ▶️ **[Watch the video: Built My Own Wispr Flow with Tiny ASR](https://youtu.be/ra0m_uv_51w)**
 
 ## What it does

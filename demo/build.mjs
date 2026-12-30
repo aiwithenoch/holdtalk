@@ -1,5 +1,5 @@
 // Makes the website: the landing page, and the demo from the app's own page. Run: node demo/build.mjs
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
 let page = read('../src/ui.html')
@@ -39,4 +39,5 @@ const landing = read('landing.html').replace(/\{\{(\w+)\}\}/g, (_, system) => {
 mkdirSync(new URL('dist/demo/', import.meta.url), { recursive: true })
 writeFileSync(new URL('dist/index.html', import.meta.url), landing)
 writeFileSync(new URL('dist/demo/index.html', import.meta.url), page)
+for (const file of ['video.mp4', 'video.jpg']) copyFileSync(new URL(file, import.meta.url), new URL(`dist/${file}`, import.meta.url))
 console.log('Made demo/dist: / and /demo')

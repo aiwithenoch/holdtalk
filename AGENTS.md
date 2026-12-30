@@ -62,7 +62,7 @@ The flow is: key → `press.rs` → `record_loop` → `speech_loop` → `finishe
 
 ## Changing it
 
-People are meant to make this project their own. When they ask for a change, make it, even if it moves away from how HoldTalk works today. The `demo/` folder builds the online demo from `src/ui.html` with made-up data; run `node demo/build.mjs` after changing the page to check that it still builds.
+People are meant to make this project their own. When they ask for a change, make it, even if it moves away from how HoldTalk works today. The `demo/` folder builds the website: a landing page, and an online demo made from `src/ui.html` with made-up data. Run `node demo/build.mjs` after changing the page to check that it still builds.
 
 - **Another language:** choose a pack from [TinyASR's models](https://github.com/dkaraush/tinyasr/tree/main/models), delete `vendor/`, and run `PACK=<name without .tzf.gz> ./build.sh`. Update `LANGUAGES` and the default `language` in the Rust code, and the language list in `ui.html`. Filler words are only removed in English.
 - **Another key:** add it to `SHORTCUTS` in `main.rs` and to the list in `ui.html`.

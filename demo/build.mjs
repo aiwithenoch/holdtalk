@@ -1,4 +1,4 @@
-// Makes the online demo from the app's own page: node demo/build.mjs
+// Makes the website: the landing page, and the demo from the app's own page. Run: node demo/build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const read = name => readFileSync(new URL(name, import.meta.url), 'utf8')
@@ -28,6 +28,15 @@ swap('<p>Speech stays on this Mac. Powered by TinyASR.</p>',
 swap('are kept on this Mac only', 'are kept on your computer only')
 swap('<script>', `<script>\n${read('sample.js')}</script>\n<script>`)
 
-mkdirSync(new URL('dist/', import.meta.url), { recursive: true })
-writeFileSync(new URL('dist/index.html', import.meta.url), page)
-console.log('Made demo/dist/index.html')
+// the prompts live in the README only
+const readme = read('../README.md')
+const landing = read('landing.html').replace(/\{\{(\w+)\}\}/g, (_, system) => {
+  const prompt = readme.match(new RegExp(`### ${system}\\n\\n> (.+)`))?.[1]
+  if (!prompt) throw new Error(`No prompt for ${system} in README.md`)
+  return prompt.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+})
+
+mkdirSync(new URL('dist/demo/', import.meta.url), { recursive: true })
+writeFileSync(new URL('dist/index.html', import.meta.url), landing)
+writeFileSync(new URL('dist/demo/index.html', import.meta.url), page)
+console.log('Made demo/dist: / and /demo')

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoldTalk: talk instead of typing</title>
+<meta name="description" content="A free, open-source dictation app that runs on your own computer. Tap a key, talk, and your words are typed.">
+<meta property="og:title" content="HoldTalk: talk instead of typing">
+<meta property="og:description" content="A free, open-source dictation app that runs on your own computer. Build it with your AI agent and make it yours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1b18'/%3E%3Cpath d='M8 13v6M13.500 8v16M19 11v10M24.500 14v4' stroke='%23fffefb' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f4ef;--card:#fffefb;--ink:#1d1b18;--soft:#6a655c;--line:#dfd9cd;--accent:#0f6b57;--tint:#dfeee8;--serif:"New York",ui-serif,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.wrap{display:flex;align-items:center;gap:26px;padding-top:22px;padding-bottom:22px;font-size:15px}
+header a{text-decoration:none}header a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:650;letter-spacing:-.02em;margin-right:auto}
+.logo i{display:flex;align-items:center;gap:2.500px}.logo b{width:3.500px;border-radius:2px;background:var(--accent)}
+h1{font:500 clamp(42px,8vw,84px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+h2{font:500 clamp(29px,4.200vw,42px)/1.12 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:18px;font-weight:620}
+.soft{color:var(--soft)}
+section{padding:76px 0 0}
+.hero{padding-top:56px}
+.hero p{font-size:20px;line-height:1.5;color:var(--soft);max-width:34em;margin:22px 0 28px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:inherit;font-weight:580;text-decoration:none;border:1px solid var(--ink);border-radius:11px;padding:11px 20px;background:none;color:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#0000000a}.dark{background:var(--ink);color:#fff}.dark:hover{background:#3a3631}
+/* the picture: tap, talk, tap, typed */
+.show{margin-top:52px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 36px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:20px 34px;align-items:center}
+.cap{width:88px;height:80px;border-radius:14px;background:var(--bg);border:1px solid var(--line);border-bottom-width:6px;display:flex;align-items:flex-end;padding:9px 12px;font-weight:600;transition:transform .1s,border-bottom-width .1s}
+.down .cap{transform:translateY(4px);border-bottom-width:2px}
+.typed{font:500 clamp(20px,2.700vw,27px)/1.35 var(--serif);min-height:2.700em;display:flex;align-items:center}
+.typed span{border-right:2px solid var(--accent);padding-right:3px}
+.talking .typed span{color:transparent;width:0;overflow:hidden;white-space:nowrap}
+.pill{display:flex;align-items:center;justify-content:center;gap:4px;width:112px;height:40px;border-radius:20px;background:var(--ink);opacity:0;transform:translateY(8px);transition:.2s}
+.talking .pill{opacity:1;transform:none}
+.pill i{width:4px;height:20px;border-radius:2px;background:#fff;animation:talk .7s ease-in-out infinite alternate}
+.pill i:nth-child(2n){animation-duration:.45s}.pill i:nth-child(3n){animation-duration:.58s}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:30px;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:16px;counter-increment:s}
+.steps h3::before{content:counter(s) ". ";color:var(--accent)}
+.steps p{color:var(--soft);margin-top:4px}
+.head{display:flex;flex-wrap:wrap;align-items:end;gap:16px 30px;justify-content:space-between}
+.head p{color:var(--soft);margin-top:8px}
+iframe{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:16px;background:var(--bg);margin-top:26px}
+.get{margin-top:26px;border-top:1px solid var(--line)}
+.get>div{display:grid;grid-template-columns:120px 1fr auto;gap:8px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.get p{color:var(--soft)}.get strong{color:var(--accent);font-weight:620}
+.get .btn{min-width:134px;text-align:center}
+.own{margin-top:22px;max-width:44em}
+.contact{margin-top:84px;background:var(--ink);color:#fff;padding:64px 0 34px}
+.contact ul{list-style:none;padding:0;margin:26px 0 54px;display:flex;flex-wrap:wrap;gap:22px 56px}
+.contact li span{display:block;color:#b8b1a5;font-size:15px}
+.contact li a{font-size:20px;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact :focus-visible{outline-color:#79b8a3}
+.contact small{color:#b8b1a5;font-size:14px;display:block}
+@media(max-width:760px){
+header.wrap{gap:18px}header .far{display:none}
+section{padding-top:60px}.hero{padding-top:32px}.hero p{font-size:18px}
+.show{grid-template-columns:auto 1fr;padding:24px 20px;gap:18px;margin-top:38px}.typed{grid-column:1/3;grid-row:2;min-height:4.100em}
+.steps{grid-template-columns:1fr;gap:24px}
+iframe{display:none}
+.get>div{grid-template-columns:1fr}.get .btn{justify-self:start;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill i{animation:none}}
+</style></head><body>
+<header class="wrap">
+  <a class="logo" href="/"><i><b style="height:8px"></b><b style="height:18px"></b><b style="height:12px"></b><b style="height:6px"></b></i>HoldTalk</a>
+  <a class="far" href="#how">How it works</a><a href="/demo">Demo</a><a href="https://github.com/aiwithenoch/holdtalk">GitHub</a><a href="#contact">Contact</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Say it, and it’s typed.</h1>
+    <p>HoldTalk types what you say into any app. It’s free, it’s open source, and your voice never leaves your computer.</p>
+    <div class="go"><a class="btn dark" href="#get">Build your own</a><a class="btn" href="/demo">Try the demo</a><a class="btn" href="https://youtu.be/ra0m_uv_51w">Watch the video</a></div>
+    <div class="show" id="show" aria-hidden="true">
+      <div class="cap">fn</div>
+      <div class="typed"><span id="line">I’m on my way, see you in ten minutes.</span></div>
+      <div class="pill"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Tap the key</h3><p>Click where you want your words, then tap Fn. A small black bar shows that it’s listening.</p></li>
+      <li><h3>Talk</h3><p>A small speech model called TinyASR turns your voice into text on your own computer.</p></li>
+      <li><h3>Tap again</h3><p>Your words are typed right where you were, with capitals and punctuation.</p></li>
+    </ol>
+  </section>
+
+  <section id="demo">
+    <div class="head"><div><h2>Look around the app</h2><p>This is the real interface with made-up data. Click anything.</p></div><a class="btn" href="/demo">Open the demo</a></div>
+    <iframe src="/demo" title="HoldTalk demo" loading="lazy"></iframe>
+  </section>
+
+  <section id="get">
+    <h2>Build your own</h2>
+    <p class="soft own">Copy the prompt for your computer and paste it into Claude Code, Codex or Cursor. Then change whatever you want: the key, the colors, the language, the features. This is a project to make your own.</p>
+    <div class="get">
+      <div><h3>Mac</h3><p><strong>Ready to build.</strong> Your AI agent builds it and installs it for you.</p><button class="btn dark" data-prompt="{{Mac}}">Copy prompt</button></div>
+      <div><h3>Windows</h3><p>No ready version yet. Your AI agent can write it from the guide.</p><button class="btn" data-prompt="{{Windows}}">Copy prompt</button></div>
+      <div><h3>Linux</h3><p>No ready version yet. Your AI agent can write it from the guide.</p><button class="btn" data-prompt="{{Linux}}">Copy prompt</button></div>
+    </div>
+  </section>
+</main>
+<footer class="contact" id="contact"><div class="wrap">
+  <h2>Questions, or built your own? Tell me.</h2>
+  <ul>
+    <li><span>Email</span><a href="mailto:aiwithenoch@gmail.com">aiwithenoch@gmail.com</a></li>
+    <li><span>GitHub</span><a href="https://github.com/aiwithenoch">aiwithenoch</a></li>
+    <li><span>YouTube</span><a href="https://www.youtube.com/@aiwithenoch">Ai With Enoch</a></li>
+  </ul>
+  <small>HoldTalk is open source under the MIT license. It is not connected to Wispr Flow, Telegram or the TinyASR authors.</small>
+</div></footer>
+<script>
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.prompt);b.textContent='Copied'}catch{prompt('Copy this prompt:',b.dataset.prompt)}
+  setTimeout(()=>b.textContent='Copy prompt',1600)})
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const show=document.getElementById('show'),line=document.getElementById('line'),wait=ms=>new Promise(r=>setTimeout(r,ms))
+  const lines=['Can we move the meeting to Thursday at three?','Video idea: show the app first, then the prompt.','I’m on my way, see you in ten minutes.']
+  const tap=async()=>{show.classList.add('down');await wait(160);show.classList.remove('down')}
+  ;(async()=>{for(let i=0;;i++){await wait(3200);await tap();show.classList.add('talking');await wait(2300);await tap();line.textContent=lines[i%lines.length];show.classList.remove('talking')}})()
+}
+</script></body></html>

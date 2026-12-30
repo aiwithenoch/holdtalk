@@ -4,6 +4,8 @@ Talk instead of typing, in any app. Tap a key, speak, tap it again, and your wor
 
 The speech model runs on your own computer, so there is no subscription, no account and no internet needed once it is built. It is a personal, open-source take on apps like Wispr Flow, written in Rust and powered by [TinyASR](https://github.com/dkaraush/tinyasr).
 
+🖱️ **[Try the live demo](https://holdtalk.vercel.app/demo)** · [Website](https://holdtalk.vercel.app)
+
 ▶️ **[Watch the video: Built My Own Wispr Flow with Tiny ASR](https://youtu.be/ra0m_uv_51w)**
 
 ## What it does
